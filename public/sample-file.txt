@@ -1,0 +1,3 @@
+Sample File Content
+Generated at: 2026-04-06T00:37:16.403Z
+This is a sample file for testing JSON + file response.

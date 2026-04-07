@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Payload Tester</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTTP Payload Tester</h1>
+            <p>Various HTTP request/response test scenarios</p>
+        </header>
+        
+        <div class="main-layout">
+            <nav class="sidebar">
+                <div class="menu-category">
+                    <h3>HTTP 요청 시나리오</h3>
+                    <ul class="menu-list">
+                        <li>
+                            <a href="#" onclick="loadPage('/req/text', 'req1')" id="req1">
+                                <span class="menu-icon">1-1</span>
+                                <span class="menu-text">POST TEXT 전송</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/req/json', 'req2')" id="req2">
+                                <span class="menu-icon">1-2</span>
+                                <span class="menu-text">JSON 데이터 POST</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/req/xml', 'req3')" id="req3">
+                                <span class="menu-icon">1-3</span>
+                                <span class="menu-text">XML 데이터 POST</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/req/image', 'req4')" id="req4">
+                                <span class="menu-icon">1-4</span>
+                                <span class="menu-text">이미지 업로드</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/req/doc', 'req5')" id="req5">
+                                <span class="menu-icon">1-5</span>
+                                <span class="menu-text">문서 업로드</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/req/csv', 'req6')" id="req6">
+                                <span class="menu-icon">1-6</span>
+                                <span class="menu-text">CSV 데이터 전송</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/req/file', 'req7')" id="req7">
+                                <span class="menu-icon">1-7</span>
+                                <span class="menu-text">파일/바이너리 업로드</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/req/multifile', 'req8')" id="req8">
+                                <span class="menu-icon">1-8</span>
+                                <span class="menu-text">다중 파일 업로드</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="menu-category">
+                    <h3>HTTP 응답 시나리오</h3>
+                    <ul class="menu-list">
+                        <li>
+                            <a href="#" onclick="loadPage('/res/text', 'res1')" id="res1">
+                                <span class="menu-icon">2-1</span>
+                                <span class="menu-text">텍스트 응답</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/res/json', 'res2')" id="res2">
+                                <span class="menu-icon">2-2</span>
+                                <span class="menu-text">JSON 응답</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/res/html', 'res3')" id="res3">
+                                <span class="menu-icon">2-3</span>
+                                <span class="menu-text">HTML 응답</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/res/xml', 'res4')" id="res4">
+                                <span class="menu-icon">2-4</span>
+                                <span class="menu-text">XML 응답</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/res/image', 'res5')" id="res5">
+                                <span class="menu-icon">2-5</span>
+                                <span class="menu-text">이미지 다운로드</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/res/doc', 'res6')" id="res6">
+                                <span class="menu-icon">2-6</span>
+                                <span class="menu-text">문서 다운로드</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/res/csv', 'res7')" id="res7">
+                                <span class="menu-icon">2-7</span>
+                                <span class="menu-text">CSV 응답</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="loadPage('/res/error', 'res8')" id="res8">
+                                <span class="menu-icon">2-8</span>
+                                <span class="menu-text">에러 응답 (404)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <main class="content" id="content-area">
+                <div class="welcome-message">
+                    <h2>환영합니다!</h2>
+                    <p>왼쪽 메뉴에서 테스트할 시나리오를 선택하세요.</p>
+                    <div class="welcome-info">
+                        <h3>HTTP 요청 시나리오</h3>
+                        <p>클라이언트가 서버로 데이터를 전송하는 시나리오</p>
+                        <h3>HTTP 응답 시나리오</h3>
+                        <p>서버가 클라이언트에게 데이터를 반환하는 시나리오</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script>
+        function loadPage(url, menuId) {
+            event.preventDefault();
+            
+            document.querySelectorAll('.menu-list a').forEach(a => a.classList.remove('active'));
+            document.getElementById(menuId).classList.add('active');
+            
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) throw new Error('Page not found');
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById('content-area').innerHTML = html;
+                    initializePageScripts(url);
+                })
+                .catch(error => {
+                    document.getElementById('content-area').innerHTML = 
+                        '<div class="error">Error loading page: ' + error.message + '</div>';
+                });
+        }
+        
+        function initializePageScripts(url) {
+            // 요청 시나리오 - TEXT
+            if (url === '/req/text') {
+                const form = document.getElementById('textForm');
+                if (form) {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const formData = new FormData(form);
+                        try {
+                            const response = await fetch('/api/request/text', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                body: new URLSearchParams(formData)
+                            });
+                            const result = await response.json();
+                            showResponse('response', result, response.status);
+                        } catch (error) {
+                            showResponse('response', { error: error.message }, 500);
+                        }
+                    });
+                }
+            }
+            
+            // 요청 시나리오 - JSON
+            if (url === '/req/json') {
+                const form = document.getElementById('jsonForm');
+                if (form) {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const jsonData = document.getElementById('jsonData').value;
+                        try {
+                            const data = JSON.parse(jsonData);
+                            const response = await fetch('/api/request/json', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(data)
+                            });
+                            const result = await response.json();
+                            showResponse('response', result, response.status);
+                        } catch (error) {
+                            showResponse('response', { error: 'JSON 파싱 오류: ' + error.message }, 400);
+                        }
+                    });
+                }
+            }
+            
+            // 요청 시나리오 - XML
+            if (url === '/req/xml') {
+                const form = document.getElementById('xmlForm');
+                if (form) {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const xmlData = document.getElementById('xmlData').value;
+                        try {
+                            const response = await fetch('/api/request/xml', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/xml' },
+                                body: xmlData
+                            });
+                            const result = await response.json();
+                            showResponse('response', result, response.status);
+                        } catch (error) {
+                            showResponse('response', { error: error.message }, 500);
+                        }
+                    });
+                }
+            }
+            
+            // 요청 시나리오 - 이미지
+            if (url === '/req/image') {
+                const form = document.getElementById('imageForm');
+                if (form) {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const formData = new FormData(form);
+                        try {
+                            const response = await fetch('/api/request/image', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            const result = await response.json();
+                            showResponse('response', result, response.status);
+                        } catch (error) {
+                            showResponse('response', { error: error.message }, 500);
+                        }
+                    });
+                }
+            }
+            
+            // 요청 시나리오 - 문서
+            if (url === '/req/doc') {
+                const form = document.getElementById('docForm');
+                if (form) {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const formData = new FormData(form);
+                        try {
+                            const response = await fetch('/api/request/doc', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            const result = await response.json();
+                            showResponse('response', result, response.status);
+                        } catch (error) {
+                            showResponse('response', { error: error.message }, 500);
+                        }
+                    });
+                }
+            }
+            
+            // 요청 시나리오 - CSV
+            if (url === '/req/csv') {
+                const btn = document.getElementById('csvUploadBtn');
+                if (btn) {
+                    btn.addEventListener('click', async () => {
+                        try {
+                            const resp = await fetch('/download/sample.csv');
+                            if (!resp.ok) throw new Error('sample.csv 파일을 찾을 수 없습니다');
+                            const csvData = await resp.text();
+                            
+                            const result = await fetch('/api/request/csv', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'text/csv' },
+                                body: csvData
+                            });
+                            const data = await result.json();
+                            showResponse('response', data, result.status);
+                        } catch (error) {
+                            showResponse('response', { error: error.message }, 500);
+                        }
+                    });
+                }
+            }
+            
+            // 요청 시나리오 - 파일 업로드
+            if (url === '/req/file') {
+                const form = document.getElementById('fileForm');
+                if (form) {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const formData = new FormData(form);
+                        try {
+                            const response = await fetch('/api/request/file', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            const result = await response.json();
+                            showResponse('response', result, response.status);
+                        } catch (error) {
+                            showResponse('response', { error: error.message }, 500);
+                        }
+                    });
+                }
+            }
+            
+            // 요청 시나리오 - 다중 파일 업로드
+            if (url === '/req/multifile') {
+                const form = document.getElementById('multiFileForm');
+                if (form) {
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const formData = new FormData(form);
+                        try {
+                            const response = await fetch('/api/request/multifile', {
+                                method: 'POST',
+                                body: formData
+                            });
+                            const result = await response.json();
+                            showResponse('response', result, response.status);
+                        } catch (error) {
+                            showResponse('response', { error: error.message }, 500);
+                        }
+                    });
+                }
+            }
+        }
+        
+        function showResponse(elementId, data, status) {
+            const el = document.getElementById(elementId);
+            if (el) {
+                el.style.display = 'block';
+                el.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                el.className = 'response-box ' + (status >= 200 && status < 300 ? 'success' : 'error');
+            }
+        }
+        
+        // 응답 시나리오 - 텍스트
+        function fetchTextResponse() {
+            fetch('/api/response/text')
+                .then(response => response.text())
+                .then(data => {
+                    showResponse('response', { contentType: 'text/plain', data: data }, 200);
+                })
+                .catch(error => showResponse('response', { error: error.message }, 500));
+        }
+        
+        // 응답 시나리오 - JSON
+        function fetchJsonResponse() {
+            fetch('/api/response/json')
+                .then(response => response.json())
+                .then(data => showResponse('response', data, 200))
+                .catch(error => showResponse('response', { error: error.message }, 500));
+        }
+        
+        // 응답 시나리오 - HTML
+        function fetchHtmlResponse() {
+            fetch('/api/response/html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('response').style.display = 'block';
+                    document.getElementById('response').innerHTML = '<pre>' + escapeHtml(data) + '</pre>';
+                    document.getElementById('response').className = 'response-box success';
+                    
+                    document.getElementById('html-preview').style.display = 'block';
+                    document.getElementById('html-preview').innerHTML = '<h4>HTML 미리보기:</h4><div style="border:1px solid #ddd;padding:15px;margin-top:10px;">' + data + '</div>';
+                })
+                .catch(error => showResponse('response', { error: error.message }, 500));
+        }
+        
+        // 응답 시나리오 - XML
+        function fetchXmlResponse() {
+            fetch('/api/response/xml')
+                .then(response => response.text())
+                .then(data => {
+                    showResponse('response', { contentType: 'application/xml', data: data }, 200);
+                })
+                .catch(error => showResponse('response', { error: error.message }, 500));
+        }
+        
+        // 응답 시나리오 - 이미지
+        function fetchImage(format) {
+            const preview = document.getElementById('image-preview');
+            preview.innerHTML = '<p>로딩 중...</p>';
+            
+            const mimeTypes = { png: 'image/png', jpg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' };
+            const apiUrl = '/api/response/image/' + format;
+            const downloadUrl = '/download/sample.' + format;
+            
+            preview.innerHTML = `
+                <div style="border:1px solid #ddd;padding:15px;border-radius:5px;background:#f9f9f9;">
+                    <h4>${format.toUpperCase()} 이미지 미리보기</h4>
+                    <div style="max-width:100%;max-height:350px;overflow:auto;border:1px solid #ddd;border-radius:5px;margin:10px 0;background:white;display:flex;align-items:center;justify-content:center;">
+                        <img src="${downloadUrl}" style="max-width:100%;max-height:350px;object-fit:contain;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"/>
+                        <span style="display:none;color:red;padding:20px;">이미지를 불러올 수 없습니다.</span>
+                    </div>
+                    <p><strong>MIME:</strong> ${mimeTypes[format]}</p>
+                    <p><strong>URL:</strong> <code>${apiUrl}</code></p>
+                    <p><a href="${downloadUrl}" download="sample.${format}"><button>파일 다운로드</button></a></p>
+                    <p style="color:#667eea;font-size:0.85rem;">* 개발자도구 Network 탭에서 Request/Response 페이로드를 확인하세요</p>
+                </div>
+            `;
+            
+            showResponse('response', {
+                contentType: mimeTypes[format],
+                apiUrl: apiUrl,
+                downloadUrl: downloadUrl,
+                message: '이미지 요청을 확인하세요 (개발자도구 Network 탭)'
+            }, 200);
+        }
+        
+        function downloadBlob(url, filename, mimeType) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+        
+        // 응답 시나리오 - 문서
+        function fetchDoc(type) {
+            const types = {
+                word: { ext: 'docx', name: 'Word', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
+                ppt: { ext: 'pptx', name: 'PowerPoint', mime: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' },
+                xls: { ext: 'xlsx', name: 'Excel', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+                hwp: { ext: 'hwp', name: 'HWP', mime: 'application/x-hwp' },
+                rtf: { ext: 'rtf', name: 'RTF', mime: 'application/rtf' },
+                pdf: { ext: 'pdf', name: 'PDF', mime: 'application/pdf' },
+                html: { ext: 'html', name: 'HTML', mime: 'text/html' }
+            };
+            
+            const preview = document.getElementById('doc-preview');
+            if (!preview) {
+                const newPreview = document.createElement('div');
+                newPreview.id = 'doc-preview';
+                newPreview.style.marginTop = '15px';
+                document.querySelector('.doc-buttons').after(newPreview);
+            }
+            
+            const info = types[type];
+            const apiUrl = '/api/response/doc/' + type;
+            const downloadUrl = '/download/sample.' + info.ext;
+            const docPreview = document.getElementById('doc-preview');
+            
+            if (type === 'pdf') {
+                docPreview.innerHTML = `
+                    <h4>문서 미리보기 (PDF):</h4>
+                    <iframe src="${downloadUrl}" style="width:100%;height:500px;border:1px solid #ddd;border-radius:5px;background:white;"></iframe>
+                    <p><a href="${downloadUrl}" download="sample.${info.ext}"><button>파일 다운로드</button></a></p>
+                `;
+            } else if (type === 'html') {
+                docPreview.innerHTML = `
+                    <h4>HTML 미리보기:</h4>
+                    <iframe src="${downloadUrl}" style="width:100%;height:400px;border:1px solid #ddd;border-radius:5px;"></iframe>
+                    <p><a href="${downloadUrl}" download="sample.${info.ext}"><button>파일 다운로드</button></a></p>
+                `;
+            } else {
+                docPreview.innerHTML = `
+                    <h4>문서 정보:</h4>
+                    <div style="border:1px solid #ddd;padding:15px;border-radius:5px;background:#f9f9f9;">
+                        <p><strong>파일명:</strong> sample.${info.ext}</p>
+                        <p><strong>타입:</strong> ${info.name}</p>
+                        <p><strong>MIME:</strong> ${info.mime}</p>
+                        <p><strong>URL:</strong> <code>${apiUrl}</code></p>
+                        <p><a href="${downloadUrl}" download="sample.${info.ext}"><button>파일 다운로드</button></a></p>
+                        <p style="color:#667eea;font-size:0.85rem;margin-top:10px;">* 개발자도구 Network 탭에서 Request/Response 페이로드를 확인하세요</p>
+                    </div>
+                `;
+            }
+            
+            showResponse('response', {
+                contentType: info.mime,
+                fileName: 'sample.' + info.ext,
+                apiUrl: apiUrl,
+                message: info.name + ' 파일 요청을 확인하세요 (개발자도구 Network 탭)'
+            }, 200);
+        }
+        
+        // 응답 시나리오 - CSV
+        function fetchCsvText() {
+            fetch('/api/response/csv')
+                .then(response => response.text())
+                .then(data => {
+                    showResponse('response', { contentType: 'text/csv', data: data }, 200);
+                })
+                .catch(error => showResponse('response', { error: error.message }, 500));
+        }
+        
+        function fetchCsvTable() {
+            fetch('/api/response/csv')
+                .then(response => response.text())
+                .then(data => {
+                    const lines = data.split('\n').filter(line => line.trim());
+                    const headers = lines[0] ? lines[0].split(',') : [];
+                    const rows = lines.slice(1);
+                    
+                    let tableHtml = '<table style="width:100%;border-collapse:collapse;margin-top:10px;">';
+                    tableHtml += '<thead><tr style="background:#1877f2;color:white;">';
+                    headers.forEach(h => { tableHtml += `<th style="padding:10px;border:1px solid #ddd;text-align:left;">${h.trim()}</th>`; });
+                    tableHtml += '</tr></thead><tbody>';
+                    rows.forEach((row, idx) => {
+                        const cells = row.split(',');
+                        tableHtml += `<tr style="background:${idx % 2 === 0 ? '#fff' : '#f0f2f5'};">`;
+                        cells.forEach(cell => { tableHtml += `<td style="padding:8px;border:1px solid #ddd;">${cell.trim()}</td>`; });
+                        tableHtml += '</tr>';
+                    });
+                    tableHtml += '</tbody></table>';
+                    
+                    document.getElementById('csv-preview').innerHTML = `
+                        <h4>CSV 테이블 미리보기:</h4>
+                        <div style="max-height:300px;overflow:auto;border:1px solid #ddd;border-radius:6px;">
+                            ${tableHtml}
+                        </div>
+                        <p style="color:#1877f2;font-size:0.85rem;margin-top:10px;">* 개발자도구 Network 탭에서 Request/Response 페이로드를 확인하세요</p>
+                    `;
+                    
+                    showResponse('response', { contentType: 'text/csv', rowCount: rows.length, apiUrl: '/api/response/csv' }, 200);
+                })
+                .catch(error => showResponse('response', { error: error.message }, 500));
+        }
+        
+        function fetchCsvResponse() {
+            fetch('/api/response/csv')
+                .then(response => response.text())
+                .then(data => {
+                    const preview = document.getElementById('csv-preview');
+                    if (!preview) {
+                        const newPreview = document.createElement('div');
+                        newPreview.id = 'csv-preview';
+                        newPreview.style.marginTop = '15px';
+                        document.querySelector('[onclick="fetchCsvResponse()"]').after(newPreview);
+                    }
+                    
+                    const lines = data.split('\n').filter(line => line.trim());
+                    const headers = lines[0] ? lines[0].split(',') : [];
+                    const rows = lines.slice(1);
+                    
+                    let tableHtml = '<table style="width:100%;border-collapse:collapse;margin-top:10px;">';
+                    tableHtml += '<thead><tr style="background:#667eea;color:white;">';
+                    headers.forEach(h => { tableHtml += `<th style="padding:10px;border:1px solid #ddd;text-align:left;">${h.trim()}</th>`; });
+                    tableHtml += '</tr></thead><tbody>';
+                    rows.forEach((row, idx) => {
+                        const cells = row.split(',');
+                        tableHtml += `<tr style="background:${idx % 2 === 0 ? '#fff' : '#f5f5f5'};">`;
+                        cells.forEach(cell => { tableHtml += `<td style="padding:8px;border:1px solid #ddd;">${cell.trim()}</td>`; });
+                        tableHtml += '</tr>';
+                    });
+                    tableHtml += '</tbody></table>';
+                    
+                    document.getElementById('csv-preview').innerHTML = `
+                        <h4>CSV 테이블 미리보기:</h4>
+                        <div style="max-height:300px;overflow:auto;border:1px solid #ddd;border-radius:5px;">
+                            ${tableHtml}
+                        </div>
+                        <p style="color:#667eea;font-size:0.85rem;margin-top:10px;">* 개발자도구 Network 탭에서 Request/Response 페이로드를 확인하세요</p>
+                    `;
+                    
+                    showResponse('response', { contentType: 'text/csv', rowCount: rows.length, data: data, apiUrl: '/api/response/csv' }, 200);
+                })
+                .catch(error => showResponse('response', { error: error.message }, 500));
+        }
+        
+        function fetchCsvFile() {
+            const preview = document.getElementById('csv-preview');
+            if (!preview) {
+                const newPreview = document.createElement('div');
+                newPreview.id = 'csv-preview';
+                newPreview.style.marginTop = '15px';
+                document.querySelector('[onclick="fetchCsvResponse()"]').after(newPreview);
+            }
+            document.getElementById('csv-preview').innerHTML = `
+                <h4>CSV 파일 미리보기:</h4>
+                <iframe src="/download/sample.csv" style="width:100%;height:400px;border:1px solid #ddd;border-radius:5px;background:white;"></iframe>
+                <p><a href="/download/sample.csv" download="sample.csv"><button>파일 다운로드</button></a></p>
+                <p style="color:#667eea;font-size:0.85rem;margin-top:10px;">* 개발자도구 Network 탭에서 Request/Response 페이로드를 확인하세요</p>
+            `;
+            showResponse('response', { message: 'CSV 파일 요청을 확인하세요 (개발자도구 Network 탭)', fileName: 'sample.csv', apiUrl: '/api/response/csv' }, 200);
+        }
+        
+        // 응답 시나리오 - 에러
+        function fetchError(code) {
+            fetch('/api/response/error/' + code)
+                .then(response => {
+                    return response.json().then(data => ({ status: response.status, body: data }));
+                })
+                .then(result => {
+                    showResponse('response', result.body, result.status);
+                })
+                .catch(error => showResponse('response', { error: error.message }, 500));
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPage('/req/text', 'req1');
+        });
+    </script>
+</body>
+</html>
